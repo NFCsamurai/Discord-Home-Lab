@@ -2,7 +2,7 @@ name: Welcome Z Daily Message
 
 on:
   schedule:
-    - cron: " 22 * * *"
+    - cron: "00 9 * * *"
   workflow_dispatch: 
 
 permissions:
