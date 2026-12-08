@@ -2,7 +2,7 @@ name: Morning Tech Brief
 
 on:
   schedule:
-    - cron: "29 9 * * *" # 09:00 UTC; 4 AM EST / 5 AM EDT
+    - cron: "00 9 * * *" # 09:00 UTC; 4 AM EST / 5 AM EDT
   workflow_dispatch:
 
 permissions:
