@@ -2,8 +2,12 @@
 
 # Discord Home Server
 **Description:**
-A place for audimation for a discord server that I use to organize my life.
----
-# [What is *welcom-bot*](https://github.com/NFCsamurai/Discord-Home-Lab/tree/9b0a725efc387dcf0ec5ca86acce3c82a9aad5d2/welcome-bot)
+Automation scripts and workflows for a personal Discord server that I use to organize my life.
 
-https://github.com/NFCsamurai/Discord-Home-Lab/blob/9b0a725efc387dcf0ec5ca86acce3c82a9aad5d2/ReadMeImages/Untitled.jpg
+## [What is *welcome-bot*?](https://github.com/NFCsamurai/Discord-Home-Lab/tree/main/welcome-bot)
+**Description:**
+**Welcome-bot** is a messaging system that sends me a daily briefing when I wake up. It displays the local weather and syncs with my Google Calendar using **iCal** to show the date and my events for the day, with custom greetings on holidays.
+
+*Example preview (the black bars are added to redact personal location info for safety):*
+
+<img width="50%" src="https://raw.githubusercontent.com/NFCsamurai/Discord-Home-Lab/main/ReadMeImages/Untitled.jpg" alt="Welcome-bot preview">
