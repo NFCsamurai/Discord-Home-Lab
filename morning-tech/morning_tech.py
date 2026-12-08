@@ -67,7 +67,7 @@ def send_to_discord(headlines: list[dict]) -> None:
 
     if not headlines:
         payload = {
-            "username": "4AM Tech Brief",
+            "username": "K",
             "content": "No new tech headlines found since the last run.",
         }
     else:
@@ -76,12 +76,12 @@ def send_to_discord(headlines: list[dict]) -> None:
             for i, item in enumerate(headlines, start=1)
         ]
         payload = {
-            "username": "4AM Tech Brief",
+            "username": "Kuro",
             "embeds": [
                 {
                     "title": "4 AM Tech Headlines",
                     "description": "\n\n".join(lines),
-                    "color": 0x3B82F6,
+                    "color": 0xFF9D00,
                     "timestamp": datetime.now(timezone.utc).isoformat(),
                 }
             ],
