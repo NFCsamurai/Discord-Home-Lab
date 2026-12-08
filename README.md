@@ -11,3 +11,11 @@ Automation scripts and workflows for a personal Discord server that I use to org
 *Example preview (the black bars are added to redact personal location info for safety):*
 
 <img width="50%" src="https://raw.githubusercontent.com/NFCsamurai/Discord-Home-Lab/main/ReadMeImages/Untitled.jpg" alt="Welcome-bot preview">
+
+## [What is *Morning-Tech*?](https://github.com/NFCsamurai/Discord-Home-Lab/tree/main/morning-tech)
+**Description:**
+**Morning-Tech** is an automated morning news feed that runs at 4:00 AM via GitHub Actions. It pulls the top 4 tech headlines across **Hacker News**, **Ars Technica**, and **The Verge** using RSS feeds, tracks previously sent links so there are never duplicates, and formats everything into a clean Discord embed.
+
+*Example*
+
+<img width="50%" src=https://github.com/NFCsamurai/Discord-Home-Lab/blob/1b23cc4d2357cda3e06a5edd561607c2496fbc1a/ReadMeImages/news.jpg>
