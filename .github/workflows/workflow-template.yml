@@ -1,0 +1,56 @@
+name: Welcome Z Daily Message
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch: 
+
+permissions:
+  contents: write
+
+concurrency:
+  group: welcome-z-daily-message
+  cancel-in-progress: false
+
+jobs:
+  welcome-message:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install -r welcome-bot/requirements.txt
+
+      - name: Post daily messages
+        run: python welcome-bot/welcome_bot.py
+        env:
+          DISCORD_USER_ID: ${{ vars.DISCORD_USER_ID }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DAILY_CHANNEL_ID: ${{ vars.DAILY_CHANNEL_ID }}
+          GREETINGS_CHANNEL_ID: ${{ vars.GREETINGS_CHANNEL_ID }}
+          TIMEZONE: ${{ vars.TIMEZONE }}
+          WEATHER_LOCATION: ${{ vars.WEATHER_LOCATION }}
+          WEATHER_LATITUDE: ${{ vars.WEATHER_LATITUDE }}
+          WEATHER_LONGITUDE: ${{ vars.WEATHER_LONGITUDE }}
+          TEMPERATURE_UNIT: ${{ vars.TEMPERATURE_UNIT }}
+          HOLIDAY_COUNTRY: ${{ vars.HOLIDAY_COUNTRY }}
+          GOOGLE_CALENDAR_ICAL_URL: ${{ secrets.GOOGLE_CALENDAR_ICAL_URL }}
+
+      - name: Save previous-message IDs
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f welcome-bot/welcome_state.json ]; then
+            git add welcome-bot/welcome_state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Update Welcome Z message state"
+              git push
+            fi
+          fi
