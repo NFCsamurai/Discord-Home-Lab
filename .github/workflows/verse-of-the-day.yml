@@ -21,6 +21,6 @@ jobs:
 
       - name: Run Verse of the Day script
         env:
-          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           VERSE_CHANNEL_ID: ${{ secrets.VERSE_CHANNEL_ID }}
         run: python Verses/verses-of-the-day.py
