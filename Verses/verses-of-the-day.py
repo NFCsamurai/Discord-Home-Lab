@@ -22,7 +22,7 @@ def get_verse_of_the_day() -> str:
 
 
 def main() -> None:
-    token = os.environ["DISCORD_TOKEN"]
+    token = os.environ["DISCORD_BOT_TOKEN"]
     channel_id = os.environ["VERSE_CHANNEL_ID"]
 
     verse_message = get_verse_of_the_day()
