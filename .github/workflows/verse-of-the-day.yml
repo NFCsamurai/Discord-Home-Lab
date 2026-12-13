@@ -1,6 +1,8 @@
 name: Verse of the Day
 
 on:
+  schedule:
+  
   workflow_dispatch:
 
 jobs:
